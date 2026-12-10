@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نمونه قدیمی ورود دانش‌آموز | مدرسه شهید نوتاش</title>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--pale:#eef6fc;--gold:#e5b64b;--ink:#203247;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",sans-serif;background:#f2f6fa;color:var(--ink);min-height:100vh}
+.top{background:linear-gradient(115deg,#102d4c,#1d659b);color:white;padding:25px 20px;box-shadow:0 4px 18px #163c5b22}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px}.logo{width:62px;height:62px;border-radius:17px;background:#ffffff1c;border:1px solid #ffffff55;display:grid;place-items:center;font-size:30px}
+.school h1{font-size:clamp(20px,3vw,29px);margin:0 0 8px}.school p{margin:0;color:#dceeff;font-size:14px}
+.wrap{max-width:920px;margin:36px auto;padding:0 18px}.panel{background:white;border-radius:20px;box-shadow:0 12px 35px #183b5b12;border:1px solid #e4edf5;overflow:hidden}
+.panel-title{padding:22px 26px;background:#f8fbfe;border-bottom:1px solid #e7eef5}.panel-title h2{margin:0;color:var(--navy);font-size:20px}.panel-title p{margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
+.content{padding:28px}.login{max-width:460px;margin:auto}.field label{display:block;font-weight:bold;margin:0 0 10px;font-size:14px}.field input{width:100%;padding:15px;border:1px solid #cbd8e5;border-radius:12px;font-size:17px;outline:none;direction:ltr;text-align:center;letter-spacing:2px}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+.btn{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;padding:14px;font-size:16px;font-weight:bold;margin-top:16px;cursor:pointer}.btn:hover{background:#12588f}.hint{font-size:12px;color:#718096;line-height:1.9;margin-top:14px}.error{color:#b42318;background:#fff1f0;padding:12px;border-radius:10px;margin-top:14px;display:none;font-size:13px}
+.welcome{display:none;text-align:center;padding:35px 20px 42px}.mark{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;background:#e8f6ee;color:#18834b;display:grid;place-items:center;font-size:35px}.welcome h2{color:var(--navy);font-size:25px;margin:0 0 12px}.welcome p{color:var(--muted);line-height:2;margin:0}.student-name{color:#1769aa}
+.footer{text-align:center;color:#8392a3;font-size:12px;padding:24px 12px}
+@media(max-width:600px){.top{padding:20px 15px}.head{gap:12px}.logo{width:50px;height:50px;font-size:25px}.wrap{margin:22px auto}.content{padding:22px 17px}.panel-title{padding:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="head"><div class="logo">📘</div><div class="school"><h1>مدرسه شهید نوتاش</h1><p>نمونه قدیمی صفحه ورود دانش‌آموز</p></div></div></header>
+<main class="wrap"><section class="panel">
+<div class="panel-title"><h2>ورود به صفحه دانش‌آموز</h2><p>این فایل صرفاً نمونه اولیه رابط کاربری است و برای ورود واقعی یا نگهداری اطلاعات استفاده نمی‌شود.</p></div>
+<div class="content">
+<div class="login" id="loginBox"><div class="field"><label for="nationalId">کد ملی آزمایشی</label><input id="nationalId" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="کد ملی آزمایشی را وارد کنید"></div><button class="btn" onclick="login()">نمایش پیش‌نمایش</button><div class="hint">نمونه نمایشی قدیمی: کد <bdi>0011223344</bdi>. این مقدار صرفاً داده آزمایشی است و برای احراز هویت واقعی مناسب نیست.</div><div class="error" id="errorBox">کد آزمایشی معتبر نیست.</div></div>
+<div class="welcome" id="welcomeBox"><div class="mark">✓</div><h2><span class="student-name" id="studentName"></span> عزیز، به مدرسه شهید نوتاش خوش آمدید 🌹</h2><p>این فقط پیش‌نمایش سمت مرورگر است؛ ورود واقعی انجام نشده است.</p></div>
+</div></section><div class="footer">مدرسه شهید نوتاش · نمونه آرشیوی و غیرعملیاتی</div></main>
+<script>
+const demoStudents=[{id:'0011223344',name:'امیرعلی محمدی'}];
+function login(){const id=document.getElementById('nationalId').value.trim();const student=demoStudents.find(s=>s.id===id);const error=document.getElementById('errorBox');if(!student){error.style.display='block';return;}error.style.display='none';document.getElementById('studentName').textContent=student.name;document.getElementById('loginBox').style.display='none';document.getElementById('welcomeBox').style.display='block';document.querySelector('.panel-title h2').textContent='پیش‌نمایش خوشامدگویی';document.querySelector('.panel-title p').textContent='نسخه آرشیوی؛ متصل به حساب یا پایگاه داده نیست.';}
+document.getElementById('nationalId').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+</script>
+</body></html>
